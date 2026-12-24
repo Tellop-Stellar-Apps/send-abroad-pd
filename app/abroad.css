@@ -1,0 +1,803 @@
+/*
+ * Send Abroad's own look: a harbour at dusk. The sentence stands in an apricot
+ * sky with a low sun, the route is a ferry line on a dark sea, and the only
+ * coral thing to press is the next step. Colours, type and corners come from
+ * `tokens.css` and `fonts.css` by name; the sea is the "sidebar" pair.
+ */
+
+.abroad-page {
+  min-height: 100dvh;
+  padding-bottom: 4rem;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.abroad-page p {
+  margin: 0;
+}
+
+.abroad-shell {
+  width: min(100% - 2.5rem, 76rem);
+  margin-inline: auto;
+}
+
+.abroad-page h1,
+.abroad-page h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: -0.03em;
+}
+
+.abroad-page h1 {
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+
+.abroad-page h2 {
+  font-size: 1.625rem;
+  line-height: 1.15;
+}
+
+/* The sky: name, tagline, sentence. */
+
+.abroad-sky {
+  position: relative;
+  overflow: hidden;
+  padding-block: 1.25rem 2.25rem;
+}
+
+.abroad-sky::before {
+  position: absolute;
+  right: 6%;
+  bottom: 0;
+  width: 30rem;
+  height: 15rem;
+  background: var(--accent);
+  clip-path: circle(15rem at 50% 100%);
+  content: "";
+}
+
+.abroad-sky > .abroad-shell {
+  position: relative;
+}
+
+.abroad-masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+
+.abroad-masthead p {
+  margin-top: 0.25rem;
+}
+
+.abroad-network {
+  height: auto;
+  padding: 0.35rem 0.75rem;
+  border-color: var(--foreground);
+  color: var(--foreground);
+  font-size: 0.875rem;
+}
+
+.abroad-sentence {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 1.75rem;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(1.75rem, 4.3vw, 3.5rem);
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+
+
+/* A word that can be changed stands on a coral line. */
+.abroad-sentence .abroad-word,
+.abroad-sentence .abroad-choice select {
+  width: auto;
+  height: auto;
+  min-width: 1.6ch;
+  max-width: 100%;
+  padding: 0 0.08em;
+  border: 0;
+  border-bottom: 0.09em solid var(--primary);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: 1.15;
+  field-sizing: content;
+}
+
+.abroad-sentence .abroad-choice {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.abroad-sentence .abroad-choice select {
+  padding-right: 0.95em;
+  cursor: pointer;
+}
+
+.abroad-sentence .abroad-choice svg {
+  right: 0.1em;
+  width: 0.7em;
+  height: 0.7em;
+  color: var(--primary);
+  stroke-width: 3;
+}
+
+.abroad-sentence .abroad-word:hover,
+.abroad-sentence .abroad-choice select:hover {
+  background: var(--accent);
+}
+
+.abroad-sentence .abroad-word:focus-visible,
+.abroad-sentence .abroad-choice select:focus-visible {
+  background: var(--card);
+  box-shadow: none;
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.abroad-sentence .abroad-word[aria-invalid="true"] {
+  border-bottom-color: var(--destructive);
+}
+
+.abroad-option {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1rem;
+}
+
+.abroad-problem {
+  color: var(--destructive);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  letter-spacing: normal;
+  line-height: 1.4;
+}
+
+/* The sea: the ferry line and its prices. */
+
+.abroad-sea {
+  padding-block: 1rem 1.35rem;
+  background: var(--sidebar);
+  color: var(--sidebar-foreground);
+}
+
+.abroad-tag {
+  display: inline-block;
+  padding: 0.4rem 0.75rem 0.25rem;
+  border-radius: var(--radius);
+  background: var(--sidebar-accent);
+  color: var(--sidebar-accent-foreground);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+.abroad-sea[data-route="example"] .abroad-tag {
+  background: var(--sidebar-primary);
+  color: var(--sidebar-primary-foreground);
+}
+
+.abroad-crossing {
+  position: relative;
+  margin-top: 0.25rem;
+  padding-top: 3.25rem;
+  --first-stop: 25%;
+}
+
+.abroad-crossing[data-stops="3"] {
+  --first-stop: 16.6667%;
+}
+
+/* The line the ferry sails on, from the first stop to the last. */
+.abroad-crossing::before {
+  position: absolute;
+  top: 4.75rem;
+  right: var(--first-stop);
+  left: var(--first-stop);
+  border-top: 3px dashed var(--sidebar-border);
+  content: "";
+}
+
+.abroad-ferry {
+  position: absolute;
+  top: 0;
+  left: var(--first-stop);
+  width: 6rem;
+  height: 3.25rem;
+  fill: none;
+  stroke: none;
+  transform: translateX(-50%);
+  transition: left 1.4s ease-in-out;
+}
+
+.abroad-ferry-hull {
+  fill: var(--sidebar-foreground);
+}
+
+.abroad-ferry-cabin {
+  fill: var(--sidebar-border);
+}
+
+.abroad-ferry-funnel {
+  fill: var(--sidebar-primary);
+}
+
+.abroad-ferry-windows {
+  stroke: var(--sidebar);
+  stroke-width: 4;
+}
+
+.abroad-ferry-smoke {
+  stroke: var(--sidebar-border);
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.abroad-sea[data-ferry="sailing"] .abroad-ferry {
+  left: 50%;
+  animation: abroad-sway 1.8s ease-in-out infinite alternate;
+}
+
+.abroad-crossing[data-stops="3"] .abroad-ferry {
+  z-index: 1;
+}
+
+.abroad-sea[data-ferry="arrived"] .abroad-ferry {
+  left: calc(100% - var(--first-stop));
+}
+
+@keyframes abroad-sway {
+  from {
+    transform: translate(-58%, 0) rotate(-1.5deg);
+  }
+
+  to {
+    transform: translate(-42%, 1px) rotate(1.5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abroad-ferry {
+    transition: none;
+  }
+
+  .abroad-sea[data-ferry="sailing"] .abroad-ferry {
+    animation: none;
+  }
+}
+
+.abroad-stops {
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The stops share their rows, so a label of two lines moves no amount out of line. */
+.abroad-stops li {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  justify-items: center;
+  align-content: start;
+  padding-inline: 0.4rem;
+  text-align: center;
+}
+
+.abroad-buoy {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  clip-path: circle(50%);
+  background: var(--sidebar-foreground);
+  color: var(--sidebar);
+}
+
+.abroad-buoy[data-currency="sunny"] {
+  background: var(--sidebar-primary);
+  color: var(--sidebar-primary-foreground);
+}
+
+.abroad-buoy[data-currency="xlm"] {
+  background: var(--sidebar-border);
+  color: var(--sidebar-primary-foreground);
+}
+
+.abroad-buoy svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  stroke-width: 2.4;
+}
+
+.abroad-stop-label {
+  margin-block: 0.55rem 0.15rem;
+  max-width: 100%;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.abroad-stop-amount {
+  max-width: 100%;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(1.75rem, 3.6vw, 3rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.abroad-stop-amount[data-long] {
+  font-size: clamp(1.125rem, 2.2vw, 1.875rem);
+}
+
+.abroad-stop-coin {
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.abroad-stop-quiet {
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+.abroad-sea[data-route="none"] .abroad-ferry,
+.abroad-sea[data-route="none"] .abroad-crossing::before {
+  opacity: 0.45;
+}
+
+.abroad-route-note {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding: 0.85rem 1rem;
+  border-left: 0.3rem solid var(--sidebar-primary);
+  border-radius: var(--radius);
+  background: var(--sidebar-accent);
+  color: var(--sidebar-accent-foreground);
+  font-size: 1.125rem;
+}
+
+.abroad-route-note .abroad-button {
+  background: transparent;
+  border-color: currentColor;
+  color: inherit;
+}
+
+.abroad-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 2.5rem;
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--sidebar-border);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.abroad-facts dl {
+  display: contents;
+}
+
+.abroad-facts dd {
+  margin: 0;
+  text-wrap: balance;
+  font-weight: 700;
+  font-size: 1.1875rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.abroad-facts .abroad-most-why {
+  font-weight: 400;
+  font-size: inherit;
+}
+
+.abroad-how {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+}
+
+.abroad-how:only-child {
+  grid-column: 1 / -1;
+}
+
+/* The quay: where it goes, the button, and the wallet. */
+
+.abroad-quay {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 2rem 3rem;
+  padding-top: 1.75rem;
+}
+
+.abroad-work {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+
+.abroad-work > * {
+  max-width: 100%;
+}
+
+.abroad-work [data-slot="field"] {
+  max-width: 40rem;
+}
+
+.abroad-first-step {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 34ch;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+.abroad-page [data-slot="field-label"] {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.abroad-page [data-slot="field-description"],
+.abroad-page [data-slot="field-error"] {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.abroad-page [data-slot="field-description"] {
+  color: var(--muted-foreground);
+}
+
+.abroad-field {
+  height: 3rem;
+  border-width: 2px;
+  background: var(--card);
+  color: var(--card-foreground);
+  font-size: 1.0625rem;
+}
+
+.abroad-button {
+  height: auto;
+  min-height: 2.75rem;
+  padding: 0.65rem 1.1rem 0.5rem;
+  background-clip: border-box;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.abroad-page .st-card [data-slot="button"] {
+  height: auto;
+  min-height: 2.75rem;
+  padding-inline: 1.1rem;
+  background-clip: border-box;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.abroad-quiet,
+.abroad-part [data-slot="button"] {
+  border-color: var(--input);
+}
+
+.abroad-part .st-address + div [data-slot="button"] {
+  height: auto;
+  min-height: 2.25rem;
+  padding-inline: 0.8rem;
+  font-size: 0.9375rem;
+}
+
+.abroad-go {
+  min-height: 3.5rem;
+  padding-inline: 2.75rem;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
+}
+
+.abroad-page .st-note[data-kind="done"] {
+  border-left-color: var(--chart-3);
+}
+
+.abroad-receipt:empty {
+  display: none;
+}
+
+.abroad-receipt .st-done,
+.abroad-late {
+  font-weight: 700;
+  font-size: 1.375rem;
+  line-height: 1.35;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* After the form: the coins, the payments, the desk. */
+
+.abroad-parts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 3rem;
+  margin-top: 3.5rem;
+}
+
+.abroad-part {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 1rem;
+  min-width: 0;
+  padding-top: 1.25rem;
+  border-top: 3px solid var(--foreground);
+}
+
+.abroad-part > * {
+  max-width: 100%;
+}
+
+.abroad-again {
+  display: grid;
+  grid-column: 1 / -1;
+  justify-items: start;
+  gap: 0.75rem;
+}
+
+.abroad-purse {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.abroad-purse li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+  font-weight: 700;
+}
+
+.abroad-purse strong {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 1.625rem;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.abroad-purse .st-quiet {
+  font-weight: 400;
+}
+
+.abroad-purse .abroad-buoy,
+.abroad-desk-prices .abroad-buoy {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.abroad-purse .abroad-buoy svg,
+.abroad-desk-prices .abroad-buoy svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.abroad-buoy[data-currency="snowy"] {
+  background: var(--sidebar);
+  color: var(--sidebar-foreground);
+}
+
+.abroad-sea .abroad-buoy[data-currency="snowy"] {
+  background: var(--sidebar-foreground);
+  color: var(--sidebar);
+}
+
+.abroad-purse li[data-agreed="false"] .abroad-buoy {
+  opacity: 0.45;
+}
+
+.abroad-payments {
+  display: grid;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.abroad-payments li {
+  display: grid;
+  gap: 0.2rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.abroad-payments li:first-child {
+  padding-top: 0;
+}
+
+.abroad-payments .st-quiet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.abroad-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem 3rem;
+  margin-top: 3.5rem;
+  padding: 2rem;
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: var(--shadow);
+  scroll-margin-top: 1rem;
+}
+
+.abroad-desk > div,
+.abroad-open {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.abroad-open {
+  width: 100%;
+}
+
+.abroad-desk .abroad-field {
+  max-width: 14rem;
+}
+
+.abroad-desk-prices {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.abroad-desk-prices li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.75rem;
+}
+
+.abroad-desk-prices .abroad-buoy {
+  grid-row: span 2;
+}
+
+
+.abroad-sums {
+  display: grid;
+  width: 100%;
+  margin: 0;
+}
+
+.abroad-sums > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.1rem 1.5rem;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.abroad-sums dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.abroad-sums [data-total] {
+  border-bottom: 0;
+  font-weight: 700;
+}
+
+.abroad-fold {
+  width: 100%;
+}
+
+.abroad-fold summary {
+  width: fit-content;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.abroad-fold > p {
+  margin-block: 0.75rem 1rem;
+}
+
+.abroad-know {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 3rem;
+  margin-top: 3.5rem;
+}
+
+.abroad-know section {
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+}
+
+.abroad-know :is(ol, ul) {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding-left: 1.3rem;
+}
+
+.abroad-know ol {
+  list-style: decimal;
+}
+
+.abroad-know ul {
+  list-style: disc;
+}
+
+@media (max-width: 52rem) {
+  .abroad-shell {
+    width: min(100% - 2rem, 76rem);
+  }
+
+  .abroad-sky {
+    padding-block: 1rem 1.5rem;
+  }
+
+  .abroad-sky::before {
+    right: -4rem;
+    width: 18rem;
+    height: 9rem;
+    clip-path: circle(9rem at 50% 100%);
+  }
+
+  .abroad-sentence {
+    margin-top: 1.25rem;
+  }
+
+  .abroad-facts,
+  .abroad-quay,
+  .abroad-parts,
+  .abroad-desk,
+  .abroad-know {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .abroad-desk {
+    padding: 1.25rem;
+  }
+
+  .abroad-ferry {
+    width: 4.75rem;
+  }
+
+  .abroad-stop-label,
+  .abroad-stop-coin {
+    font-size: 0.875rem;
+  }
+}

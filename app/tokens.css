@@ -1,0 +1,86 @@
+/*
+ * The look of Send Abroad: a harbour at dusk. An apricot sky, deep teal ink,
+ * and one coral button. The sea is the "sidebar" pair: a dark ground in the
+ * light look too.
+ *
+ * Whole-file: Tellop rewrites this file when the look changes, so anything
+ * added here is replaced then. Everything else reads these names.
+ *
+ * The app is light. The .dark set below is the same harbour at night: nothing
+ * here or in the app turns it on.
+ */
+
+:root {
+  color-scheme: light;
+  --background: #fbd8b4;
+  --foreground: #07343c;
+  --card: #fff4e6;
+  --card-foreground: #07343c;
+  --popover: #fff7ec;
+  --popover-foreground: #07343c;
+  --primary: #c5351b;
+  --primary-foreground: #fff8ef;
+  --secondary: #f3c193;
+  --secondary-foreground: #07343c;
+  --muted: #fde8cf;
+  --muted-foreground: #3c5557;
+  --accent: #f8c594;
+  --accent-foreground: #07343c;
+  --destructive: #98193a;
+  --destructive-foreground: #fff4e6;
+  --border: #dfb388;
+  --input: #85694c;
+  --ring: #07343c;
+  --chart-1: #c5351b;
+  --chart-2: #875000;
+  --chart-3: #17697a;
+  --chart-4: #95406a;
+  --chart-5: #07343c;
+  --sidebar: #0b4653;
+  --sidebar-foreground: #fff0dc;
+  --sidebar-primary: #ffb880;
+  --sidebar-primary-foreground: #07343c;
+  --sidebar-accent: #145b69;
+  --sidebar-accent-foreground: #fff0dc;
+  --sidebar-border: #7fb3b5;
+  --sidebar-ring: #ffd9b0;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(7, 52, 60, 0.16), 0 16px 32px -18px rgba(7, 52, 60, 0.45);
+}
+
+.dark {
+  --background: #08191f;
+  --foreground: #fde6cb;
+  --card: #102a32;
+  --card-foreground: #fde6cb;
+  --popover: #143039;
+  --popover-foreground: #fde6cb;
+  --primary: #ff8a68;
+  --primary-foreground: #2b0d04;
+  --secondary: #274853;
+  --secondary-foreground: #fde6cb;
+  --muted: #143039;
+  --muted-foreground: #a9c2c0;
+  --accent: #52312a;
+  --accent-foreground: #fde6cb;
+  --destructive: #ff9cae;
+  --destructive-foreground: #3a0714;
+  --border: #24444d;
+  --input: #5f8a90;
+  --ring: #ffd9b0;
+  --chart-1: #ff8a68;
+  --chart-2: #f0b45a;
+  --chart-3: #5fc0c8;
+  --chart-4: #e08fb0;
+  --chart-5: #fde6cb;
+  --sidebar: #0d414c;
+  --sidebar-foreground: #fff0dc;
+  --sidebar-primary: #ffb880;
+  --sidebar-primary-foreground: #07343c;
+  --sidebar-accent: #17566a;
+  --sidebar-accent-foreground: #fff0dc;
+  --sidebar-border: #7fb3b5;
+  --sidebar-ring: #ffd9b0;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 32px -18px rgba(0, 0, 0, 0.7);
+}

@@ -1,0 +1,30 @@
+{
+  "record": "tellop-app-words",
+  "version": 1,
+  "keys": [],
+  "records": [
+    {
+      "name": "Desk",
+      "label": {
+        "tr": "Döviz büroları",
+        "en": "Exchange desks"
+      },
+      "fields": [
+        {
+          "name": "ownerId",
+          "label": {
+            "tr": "Sahibi",
+            "en": "Owner"
+          }
+        },
+        {
+          "name": "walletAddress",
+          "label": {
+            "tr": "Cüzdan adresi",
+            "en": "Wallet address"
+          }
+        }
+      ]
+    }
+  ]
+}
